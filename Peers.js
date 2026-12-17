@@ -9,7 +9,7 @@
     }
 
     var Peers = function(){
-        this._peerMap = {};
+        this._peerMap = Object.create(null);
         this._length = 0;
     };
 
@@ -24,11 +24,12 @@
 
         var key = "id" in peer ? peer["id"] :  ( peer.id = uniqueId() );
 
-        if( !( key in this._peerMap ) ){
+        var initializedPeer = this._reset(peer);
+        var isNewPeer = !( key in this._peerMap );
+        this._peerMap[key] = initializedPeer;
+        if( isNewPeer ){
             this._length++;
         }
-
-        this._peerMap[key] = this._reset(peer);
 
         return key;
     };
